@@ -222,7 +222,7 @@ test('10. restores a previous version', async () => {
   // Preview the saved version: it has the old content and not the new line.
   await adaPage.getByRole('button', { name: 'History' }).click();
   const panel = adaPage.getByRole('complementary', { name: 'Version history' });
-  await panel.getByRole('button', { pressed: false }).nth(2).click();
+  await panel.getByRole('button', { pressed: false }).nth(1).click();
   await expect(adaPage.getByText('Viewing an older version')).toBeVisible();
   const preview = adaPage.getByLabel('Version preview');
   await expect(preview.locator('h1')).toHaveText('Quarterly plan');

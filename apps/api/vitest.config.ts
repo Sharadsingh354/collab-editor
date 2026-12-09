@@ -11,5 +11,7 @@ export default defineConfig({
     globalSetup: ['./test/global-setup.ts'],
     // Integration tests share one database and truncate it between tests.
     fileParallelism: false,
+    maxWorkers: 1,
+    minWorkers: 1,
   },
 });
