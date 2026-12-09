@@ -1,0 +1,32 @@
+sequenceDiagram
+  autonumber
+  participant B as Browser
+  participant A as REST API
+  participant R as Redis
+  participant H as Collaboration hub
+  participant D as PostgreSQL
+
+  B->>A: POST /api/documents/:id/ticket (cookie)
+  A->>A: authorize(user, document, read)
+  A->>R: store hash(ticket), 30 s, single use
+  A-->>B: ticket
+  B->>H: WebSocket /collaboration/:id?ticket=...
+  H->>H: check Origin
+  H->>R: GETDEL ticket
+  H->>A: authorize again (role may have changed)
+  H->>D: load updates (first participant only)
+  H-->>B: sync step 1 + current presence
+  B-->>H: sync step 1, then step 2 with offline edits
+  H-->>B: sync step 2 (what the browser lacks)
+
+  loop while editing
+    B->>H: Yjs update
+    H->>H: role must allow edit, otherwise discard
+    H-->>B: update to every other participant
+    H->>R: publish to other instances
+    H->>D: batched append (about 500 ms)
+  end
+
+  B->>H: saveRequest(n)
+  H->>D: flush pending
+  H-->>B: saveAck(n) only after the write succeeded

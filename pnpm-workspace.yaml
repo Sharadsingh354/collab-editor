@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+  - e2e
+
+# Versions shared by more than one package live here so they cannot drift apart.
+catalog:
+  '@types/node': ^22.0.0
+  typescript: ^5.9.0
+  vitest: ^3.2.0
+  zod: ^4.0.0

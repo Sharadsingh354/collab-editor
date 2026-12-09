@@ -1,0 +1,36 @@
+{
+  "name": "collab-editor",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Real-time collaborative document editor (React, TypeScript, Node.js, Yjs)",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "pnpm db:up && pnpm db:migrate && pnpm --parallel --filter @collab/api --filter @collab/web dev",
+    "db:up": "docker compose up -d --wait",
+    "db:migrate": "pnpm --filter @collab/api db:migrate",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && pnpm db:up",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "e2e:install": "pnpm --filter @collab/e2e install-browsers",
+    "e2e": "pnpm --filter @collab/e2e e2e",
+    "load-test": "pnpm --filter @collab/api load-test",
+    "explain": "pnpm --filter @collab/api explain",
+    "build": "pnpm --filter @collab/web build",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "eslint": "^9.32.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.3.0",
+    "prettier": "^3.6.0",
+    "typescript-eslint": "^8.38.0"
+  }
+}

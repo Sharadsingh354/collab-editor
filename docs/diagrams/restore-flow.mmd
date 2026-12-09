@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  participant U as Editor or owner
+  participant A as REST API
+  participant S as Document session (live Yjs doc)
+  participant D as PostgreSQL
+  participant P as Everyone connected
+
+  U->>A: POST /versions/:id/restore
+  A->>A: authorize(restoreVersion), find version
+  A->>S: restore(snapshot)
+  Note over S: no await between these three steps
+  S->>S: before = snapshot of the page as it is
+  S->>S: replace content with copies of the old version
+  S->>S: after = snapshot of the result
+  S-->>P: the replacement, like any other edit
+  S->>D: store before and after together
+  alt stored
+    S->>D: flush the document update
+    A-->>U: the new version
+  else could not store the safety copy
+    S->>S: put the old content back
+    A-->>U: error, page unchanged
+  end

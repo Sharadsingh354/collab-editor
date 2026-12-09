@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph Browser["Browser"]
+    direction LR
+    UI["React app<br/>Tiptap editor"] <--> Y["Yjs document"] <--> P["CollabProvider<br/>reconnect and save tracking"]
+  end
+
+  subgraph API["API server (one or more instances)"]
+    direction LR
+    REST["REST API<br/>Express, Zod, cookie sessions"]
+    PERM["PermissionService<br/>the one access check"]
+    HUB["Collaboration hub<br/>a session per open document"]
+    REST --> PERM
+    HUB --> PERM
+  end
+
+  subgraph Data["Data services"]
+    direction LR
+    PG[("PostgreSQL<br/>documents, permissions,<br/>updates, versions")]
+    RD[("Redis<br/>tickets and pub/sub")]
+    CL[("Cloudinary<br/>images")]
+  end
+
+  UI -->|"HTTPS + cookies"| REST
+  P -->|"WebSocket + ticket"| HUB
+  REST --> PG
+  HUB --> PG
+  REST --> RD
+  HUB --> RD
+  REST --> CL
