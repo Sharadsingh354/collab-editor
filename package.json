@@ -17,7 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
+    "test": "pnpm --filter @collab/api test && pnpm --filter @collab/web test && pnpm --filter @collab/shared test",
     "e2e:install": "pnpm --filter @collab/e2e install-browsers",
     "e2e": "pnpm --filter @collab/e2e e2e",
     "load-test": "pnpm --filter @collab/api load-test",
