@@ -173,11 +173,23 @@ export class CollabProvider {
     };
   }
 
+  // private socketUrl(ticket: string): string {
+  //   const scheme = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  //   const id = encodeURIComponent(this.options.documentId);
+  //   return `${scheme}//${window.location.host}${COLLAB_WS_PATH}/${id}?ticket=${encodeURIComponent(ticket)}`;
+  // }
+
+
   private socketUrl(ticket: string): string {
-    const scheme = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsOrigin =
+      import.meta.env.VITE_WS_ORIGIN ||
+      `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}`;
+
     const id = encodeURIComponent(this.options.documentId);
-    return `${scheme}//${window.location.host}${COLLAB_WS_PATH}/${id}?ticket=${encodeURIComponent(ticket)}`;
+
+    return `${wsOrigin}${COLLAB_WS_PATH}/${id}?ticket=${encodeURIComponent(ticket)}`;
   }
+
 
   private onClose(ws: WebSocket, code: number): void {
     if (ws !== this.ws) return; // an old socket we already replaced or closed on purpose
